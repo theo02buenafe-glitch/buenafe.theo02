@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Losing the Canopy: Deforestation Around the World and in the Philippines</title>
+<meta name="description" content="How much forest the world is losing, what drives it, why it matters, and what is working. Includes the Philippines and things you can do.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#0E2A1C;--moss:#2F6B3F;--leaf:#6DB05C;--mist:#EDF3EC;--paper:#FFFFFF;--ink:#1B2620;--muted:#4C5B52;--line:#CFDCCF;--ember:#C4561A;--ember-tint:#FBEADF;
+--head:"Bricolage Grotesque","Trebuchet MS",sans-serif;--body:"Source Serif 4",Georgia,serif}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{margin:0;background:var(--mist);color:var(--ink);font:1.1rem/1.65 var(--body)}
+h1,h2,h3{font-family:var(--head);line-height:1.12;margin:0;color:var(--deep)}
+h2{font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;letter-spacing:-.01em}
+h3{font-size:1.15rem;font-weight:700}
+p{margin:0}
+a{color:var(--moss)}
+:focus-visible{outline:3px solid var(--leaf);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.25rem}
+section{padding:4.5rem 0 0}
+.kicker{font:700 .95rem var(--head);color:var(--moss);margin-bottom:.5rem}
+.intro{max-width:60ch;margin-top:.8rem;color:var(--muted)}
+.note{font-size:.88rem;color:var(--muted)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:var(--deep)}
+nav .wrap{display:flex;gap:1.3rem;align-items:center;overflow-x:auto;white-space:nowrap;padding-top:.75rem;padding-bottom:.75rem}
+nav strong{font:800 1rem var(--head);color:#fff;margin-right:auto}
+nav a{color:#CFE5CC;text-decoration:none;font:600 .92rem var(--head)}
+nav a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+
+/* hero */
+.hero{position:relative;color:#fff;overflow:hidden;min-height:92vh;display:flex;align-items:center;
+background:url(images/hero.jpg) center/cover,linear-gradient(180deg,#0A2016 0%,#1C4A2D 60%,#6B5233 100%)}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,26,17,.88) 0%,rgba(8,26,17,.55) 70%,rgba(8,26,17,.3) 100%)}
+.hero .wrap{position:relative;z-index:1;padding-top:4rem;padding-bottom:12rem}
+.hero h1{color:#fff;font-size:clamp(2.4rem,6.5vw,4.8rem);font-weight:800;letter-spacing:-.02em;max-width:14ch}
+.hero .lead{font-size:1.25rem;max-width:52ch;margin-top:1.1rem;color:#DDEBDA}
+.btn{display:inline-block;margin-top:1.6rem;padding:.8rem 1.4rem;border-radius:999px;background:var(--leaf);color:var(--deep);font:800 1rem var(--head);text-decoration:none}
+.btn:hover{background:#86C676}
+.ticker{margin-top:2rem;display:inline-flex;align-items:baseline;gap:.8rem;padding:.9rem 1.2rem;border-left:4px solid var(--ember);background:rgba(0,0,0,.35);border-radius:0 10px 10px 0;max-width:30rem}
+.ticker b{font:800 2.6rem/1 var(--head);color:#FFB27A;min-width:2.2ch}
+.ticker span{font-size:.95rem;color:#E6EFE3}
+.trees{position:absolute;left:0;right:0;bottom:0;width:100%;height:11rem;z-index:1}
+.tree-cap{position:absolute;z-index:2;bottom:.6rem;left:0;right:0;text-align:center;font-size:.8rem;color:#BFD8BB}
+
+/* cards */
+.grid{display:grid;gap:1rem;margin-top:2rem}
+.g4{grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(17rem,1fr))}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:1.4rem}
+.stat .num{font:800 clamp(2rem,4vw,2.9rem)/1 var(--head);color:var(--moss)}
+.stat.loss .num{color:var(--ember)}
+.stat p{margin-top:.5rem;font-size:.97rem;color:var(--muted)}
+
+/* bars */
+.bars{display:grid;gap:.8rem;margin-top:1rem}
+.row{display:grid;grid-template-columns:9.5rem 1fr 5.5rem;gap:.8rem;align-items:center;font-size:.95rem}
+.track{height:16px;border-radius:99px;background:var(--line);overflow:hidden}
+.fill{height:100%;width:0;border-radius:99px;background:var(--moss);transition:width 1.1s ease}
+.fill.loss{background:var(--ember)}
+.row .v{font:700 .95rem var(--head);text-align:right}
+
+/* flip cards */
+.flip{all:unset;box-sizing:border-box;cursor:pointer;position:relative;min-height:12.5rem;padding:1.4rem;border-radius:16px;background:var(--deep);color:#fff;overflow:hidden;display:block}
+.flip:focus-visible{outline:3px solid var(--leaf);outline-offset:3px}
+.flip .f,.flip .b{position:absolute;inset:0;padding:1.4rem;transition:opacity .3s,transform .3s}
+.flip .f .ic{font-size:2rem}
+.flip .f h3{color:#fff;margin-top:.6rem;font-size:1.3rem}
+.flip .f small{position:absolute;left:1.4rem;bottom:1.1rem;color:#9FC79A;font:600 .8rem var(--head)}
+.flip .b{opacity:0;transform:translateY(12px);background:var(--moss);font-size:1rem;line-height:1.55}
+.flip .b h3{color:#fff;margin-bottom:.4rem}
+.flip:hover .b,.flip.on .b{opacity:1;transform:none}
+@media (hover:none){.flip:hover .b{opacity:0}.flip.on:hover .b{opacity:1}}
+
+/* news and plain cards */
+.news .d{font:700 .82rem var(--head);color:var(--ember)}
+.news h3{margin:.3rem 0 .5rem}
+.news p{font-size:.98rem;color:var(--muted)}
+.news a{display:inline-block;margin-top:.7rem;font:700 .92rem var(--head)}
+.impact .ic{font-size:1.7rem}
+.impact h3{margin:.4rem 0}
+.impact p{font-size:.98rem;color:var(--muted)}
+.callout{margin-top:1.4rem;padding:1.2rem 1.4rem;border-radius:14px;background:var(--ember-tint);border:1px solid #EFC7AA;max-width:46rem}
+.callout h3{color:#8A3A0F}
+.callout p{margin-top:.4rem;font-size:1rem}
+
+/* solutions and checklist */
+.move{counter-increment:m}
+.move h3::before{content:"";}
+.proof{background:var(--deep);color:#DDEBDA;border-radius:20px;padding:clamp(1.4rem,4vw,2.5rem);margin-top:2rem}
+.proof h3{color:#fff;font-size:1.5rem}
+.proof .big{font:800 clamp(2rem,5vw,3.2rem) var(--head);color:var(--leaf);margin-top:.6rem}
+.proof p{max-width:60ch;margin-top:.5rem}
+.checks{list-style:none;margin:1.6rem 0 0;padding:0;display:grid;gap:.6rem;max-width:46rem}
+.checks label{display:flex;gap:.8rem;align-items:flex-start;padding:.9rem 1rem;background:var(--paper);border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.checks input{margin-top:.4rem;width:1.15rem;height:1.15rem;accent-color:var(--moss);flex:none}
+.checks input:checked+span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--leaf)}
+.pledge{margin-top:1rem;font:700 1rem var(--head);color:var(--moss)}
+.sources{padding-left:1.2rem;font-size:.95rem}
+.sources li{margin:.45rem 0}
+footer{margin-top:5rem;background:var(--deep);color:#BFD8BB;padding:2rem 0;font-size:.95rem}
+footer a{color:#fff}
+
+@media (max-width:640px){.row{grid-template-columns:6.5rem 1fr 4.5rem;font-size:.88rem}.hero .wrap{padding-bottom:10rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fill,.flip .f,.flip .b{transition:none}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main"><div class="wrap">
+  <strong>Losing the Canopy</strong>
+  <a href="#numbers">Numbers</a><a href="#causes">Causes</a><a href="#impacts">Impacts</a><a href="#now">Right now</a>
+  <a href="#philippines">Philippines</a><a href="#solutions">Solutions</a><a href="#act">Act</a><a href="#sources">Sources</a>
+</div></nav>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Forests are disappearing faster than they grow back.</h1>
+    <p class="lead">Forests cover about a third of the world's land, and every year millions of hectares are cleared. Here is what is driving it, why it matters, and what is already working.</p>
+    <div class="ticker" aria-live="off">
+      <b id="ticker">0</b>
+      <span>football fields of tropical primary forest lost since you opened this page, at the 2025 rate of about 11 every minute.</span>
+    </div>
+    <br><a class="btn" href="#numbers">See the numbers</a>
+  </div>
+  <svg class="trees" id="trees" viewBox="0 0 1200 180" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <p class="tree-cap" aria-hidden="true">Left to right: standing forest, then clearing, then bare land</p>
+</header>
+
+<main>
+<section id="numbers"><div class="wrap">
+  <p class="kicker">The numbers</p>
+  <h2>How much forest is left, and how fast it goes</h2>
+  <p class="intro">Loss is slowing compared with the 1990s, but it is still far too high. Tropical primary forests, the oldest and richest, are hit hardest.</p>
+  <div class="grid g4">
+    <article class="card stat"><div class="num"><span data-count="4.14" data-dec="2">0</span> billion ha</div><p>of forest worldwide, about 32% of the planet's land, or 0.5 hectares per person.</p></article>
+    <article class="card stat loss"><div class="num"><span data-count="10.9" data-dec="1">0</span> million ha</div><p>deforested each year from 2015 to 2025. Net loss, after regrowth and planting, was 4.12 million ha a year.</p></article>
+    <article class="card stat loss"><div class="num"><span data-count="4.3" data-dec="1">0</span> million ha</div><p>of tropical primary forest lost in 2025: down 36% from 2024's record, but still 46% higher than a decade ago.</p></article>
+    <article class="card stat loss"><div class="num"><span data-count="489" data-dec="0">0</span> million ha</div><p>deforested since 1990, according to the FAO. About 88% of it happened in the tropics.</p></article>
+  </div>
+
+  <div class="card" style="margin-top:1.2rem">
+    <h3>Deforestation per year, worldwide</h3>
+    <p class="note">Million hectares per year. Source: FAO Global Forest Resources Assessment 2025.</p>
+    <div class="bars" data-max="17.6">
+      <div class="row"><span>1990 to 2000</span><div class="track"><div class="fill loss" data-v="17.6"></div></div><span class="v">17.6</span></div>
+      <div class="row"><span>2000 to 2015</span><div class="track"><div class="fill loss" data-v="13.6"></div></div><span class="v">13.6</span></div>
+      <div class="row"><span>2015 to 2025</span><div class="track"><div class="fill loss" data-v="10.9"></div></div><span class="v">10.9</span></div>
+    </div>
+    <p class="note" style="margin-top:.9rem">The FAO's director-general warns the world is not on track to meet its goals of halting and reversing forest loss.</p>
+  </div>
+</div></section>
+
+<section id="causes"><div class="wrap">
+  <p class="kicker">Causes</p>
+  <h2>Six pressures on the forest</h2>
+  <p class="intro">Tap or hover over a card to see what sits behind it.</p>
+  <div class="grid g3" id="causes-grid">
+    <button class="flip" type="button" aria-expanded="false"><span class="f"><span class="ic">🌾</span><h3>Farms and ranches</h3><small>Tap to flip</small></span><span class="b"><h3>The leading driver</h3>Clearing land for crops and cattle is the main cause of tree cover loss overall. Beef, soy and palm oil are some of the commodities most tied to it.</span></button>
+    <button class="flip" type="button" aria-expanded="false"><span class="f"><span class="ic">🔥</span><h3>Fire</h3><small>Tap to flip</small></span><span class="b"><h3>42% of 2025 loss</h3>Fires caused 42% of the 25.5 million hectares of tree cover lost worldwide in 2025. In 2024, wildfires were the top cause of tropical forest loss for the first time on record.</span></button>
+    <button class="flip" type="button" aria-expanded="false"><span class="f"><span class="ic">🪓</span><h3>Logging</h3><small>Tap to flip</small></span><span class="b"><h3>Legal and illegal</h3>Timber cutting opens roads into intact forest, which lets farmers, miners and poachers follow. Illegal logging is hard to police in remote areas.</span></button>
+    <button class="flip" type="button" aria-expanded="false"><span class="f"><span class="ic">⛏️</span><h3>Mining and roads</h3><small>Tap to flip</small></span><span class="b"><h3>Clearing for access</h3>Mining, especially nickel in Indonesia, and new roads remove forest directly and open up the land around them.</span></button>
+    <button class="flip" type="button" aria-expanded="false"><span class="f"><span class="ic">🪵</span><h3>Fuelwood and charcoal</h3><small>Tap to flip</small></span><span class="b"><h3>Energy for cooking</h3>In the Democratic Republic of the Congo, where about 560,000 hectares of primary forest were cleared in 2025, farming, fuelwood and charcoal drive much of the loss.</span></button>
+    <button class="flip" type="button" aria-expanded="false"><span class="f"><span class="ic">🌱</span><h3>Slash-and-burn</h3><small>Tap to flip</small></span><span class="b"><h3>Kaingin</h3>Upland farmers who burn forest to plant crops are a long-standing cause in the Philippines, often pushed by poverty and lack of land.</span></button>
+  </div>
+</div></section>
+
+<section id="impacts"><div class="wrap">
+  <p class="kicker">Why it matters</p>
+  <h2>What we lose with the trees</h2>
+  <div class="grid g4">
+    <article class="card impact"><div class="ic">🌍</div><h3>Climate stability</h3><p>Forests store about 714 gigatonnes of carbon. Clearing and burning them releases it as carbon dioxide.</p></article>
+    <article class="card impact"><div class="ic">🦜</div><h3>Wildlife</h3><p>Tropical rainforests support at least half of all known plant and animal species.</p></article>
+    <article class="card impact"><div class="ic">🌊</div><h3>Water and floods</h3><p>Roots hold soil and slow runoff. Where forests are stripped, heavy rain can mean worse floods and landslides.</p></article>
+    <article class="card impact"><div class="ic">🏘️</div><h3>People</h3><p>Millions of people rely on forests for food, income and protection from extreme weather.</p></article>
+  </div>
+</div></section>
+
+<section id="now"><div class="wrap">
+  <p class="kicker">Right now</p>
+  <h2>Where the loss is happening</h2>
+  <div class="card" style="margin-top:1.6rem">
+    <h3>Tropical primary forest lost in 2025</h3>
+    <p class="note">Million hectares. Source: Global Forest Watch (University of Maryland / WRI), as reported by Mongabay and WRI.</p>
+    <div class="bars">
+      <div class="row"><span>Brazil</span><div class="track"><div class="fill loss" data-v="1.63" data-max="1.63"></div></div><span class="v">1.63</span></div>
+      <div class="row"><span>Bolivia</span><div class="track"><div class="fill loss" data-v="0.62" data-max="1.63"></div></div><span class="v">0.62</span></div>
+      <div class="row"><span>DR Congo</span><div class="track"><div class="fill loss" data-v="0.56" data-max="1.63"></div></div><span class="v">0.56</span></div>
+      <div class="row"><span>Indonesia</span><div class="track"><div class="fill loss" data-v="0.30" data-max="1.63"></div></div><span class="v">0.30</span></div>
+    </div>
+  </div>
+  <div class="grid g3">
+    <article class="card news"><div class="d">April 2026</div><h3>Tropical forest loss fell 36% in 2025</h3><p>Brazil drove the drop, but the 4.3 million hectares lost is still 46% above a decade ago, and fires remain a growing threat.</p><a href="https://www.wri.org/news/release-tropical-rainforest-loss-drops-36-2025-fires-threaten-global-progress" target="_blank" rel="noopener">Read at WRI ↗</a></article>
+    <article class="card news"><div class="d">April 2026</div><h3>Indonesia's forest loss jumped 66% in 2025</h3><p>The group Auriga Nusantara counted 433,751 hectares cleared, up from 261,575 in 2024. Satellite data for primary forest alone shows a smaller rise.</p><a href="https://news.mongabay.com/2026/04/indonesias-deforestation-surges-66-in-2025-reversing-years-of-decline/" target="_blank" rel="noopener">Read at Mongabay ↗</a></article>
+    <article class="card news"><div class="d">October 2025</div><h3>FAO: deforestation is slowing, but too slowly</h3><p>The UN's five-yearly forest assessment shows loss has slowed in every region over the last decade, yet 10.9 million hectares are still cleared each year.</p><a href="https://www.fao.org/newsroom/detail/global-deforestation-slows--but-forests-remain-under-pressure--fao-report-shows/en" target="_blank" rel="noopener">Read at FAO ↗</a></article>
+  </div>
+</div></section>
+
+<section id="philippines"><div class="wrap">
+  <p class="kicker">Close to home</p>
+  <h2>The Philippines: from forest nation to 24%</h2>
+  <p class="intro">In 1934, more than half of the country was forest. Official figures show it fell to about a quarter of the land and has been roughly stable since 2010, thanks to replanting and the logging ban, but only a small share is closed, mature forest.</p>
+  <div class="card" style="margin-top:1.6rem">
+    <h3>Forest cover as a share of national land area</h3>
+    <p class="note">Official government figures. Bar length shows percent.</p>
+    <div class="bars">
+      <div class="row"><span>1934</span><div class="track"><div class="fill loss" data-v="57" data-max="60"></div></div><span class="v">57%</span></div>
+      <div class="row"><span>2010</span><div class="track"><div class="fill" data-v="23" data-max="60"></div></div><span class="v">23%</span></div>
+      <div class="row"><span>2015</span><div class="track"><div class="fill" data-v="23.4" data-max="60"></div></div><span class="v">23.4%</span></div>
+      <div class="row"><span>2022</span><div class="track"><div class="fill" data-v="24.07" data-max="60"></div></div><span class="v">24.07%</span></div>
+    </div>
+  </div>
+  <div class="grid g3">
+    <article class="card stat loss"><div class="num"><span data-count="17.8" data-dec="1">0</span> M ha</div><p>of forest in 1934, compared with about 7.2 million hectares recorded in 2022.</p></article>
+    <article class="card stat"><div class="num">Mostly open</div><p>In 2010, about 68% of the forest cover was open forest and 28% closed forest, so much of what remains is thin or regrowing.</p></article>
+    <article class="card stat"><div class="num">Many causes</div><p>Farming and housing needs, logging, kaingin, fire and mining all play a part, and illegal logging continues.</p></article>
+  </div>
+  <div class="callout"><h3>Read the numbers carefully</h3><p>Researchers at the Philippine Institute for Development Studies warn the official figure may be overestimated, because the definition of forest includes land with as little as 10% tree cover.</p></div>
+</div></section>
+
+<section id="solutions"><div class="wrap">
+  <p class="kicker">Solutions</p>
+  <h2>It is not too late</h2>
+  <p class="intro">Forest loss is the result of choices by governments, companies and communities, which means it can change.</p>
+  <div class="grid g3">
+    <article class="card impact"><h3>Protect what is left</h3><p>About 20% of the world's forests (813 million hectares) are in legally protected areas. Enforcing those boundaries matters as much as drawing them.</p></article>
+    <article class="card impact"><h3>Restore damaged land</h3><p>91 countries and areas have pledged to restore up to 190 million hectares of degraded forest. Native species recover wildlife better than single-species plantations.</p></article>
+    <article class="card impact"><h3>Put communities in charge</h3><p>Local and Indigenous people live closest to the forest and are often its best guardians when their land rights are respected.</p></article>
+    <article class="card impact"><h3>Clean up supply chains</h3><p>Companies and buyers can refuse beef, soy, palm oil, paper and timber linked to new clearing, and prove where products come from.</p></article>
+    <article class="card impact"><h3>Prevent and fight fires</h3><p>With fire now a major cause of loss, early warning, firebreaks and rules on burning protect forests, especially in dry years.</p></article>
+    <article class="card impact"><h3>Watch from above</h3><p>Satellite monitoring from Global Forest Watch lets anyone see forest loss as it happens and hold decision-makers to account.</p></article>
+  </div>
+  <div class="proof">
+    <h3>Proof it works</h3>
+    <p class="big">1.63 million ha</p>
+    <p>That is Brazil's primary forest loss in 2025, down about 41% from 2024, with its lowest rate of loss from causes other than fire on record. Strong enforcement and policy made the difference, and it pulled the whole tropical total down by 36%.</p>
+    <p class="note" style="color:#9FC79A">Keep in mind: one good year is not a trend, and fire could undo gains.</p>
+  </div>
+</div></section>
+
+<section id="act"><div class="wrap">
+  <p class="kicker">What you can do</p>
+  <h2>Choose your actions</h2>
+  <p class="intro">Tick what you will do. Your list is saved in this browser only.</p>
+  <ul class="checks" id="checks"></ul>
+  <p class="pledge" id="pledge" aria-live="polite"></p>
+</div></section>
+
+<section id="sources"><div class="wrap">
+  <p class="kicker">References</p>
+  <h2>Sources</h2>
+  <ol class="sources">
+    <li><a href="https://www.fao.org/newsroom/detail/global-deforestation-slows--but-forests-remain-under-pressure--fao-report-shows/en" target="_blank" rel="noopener">FAO (2025). Global deforestation slows, but forests remain under pressure.</a> Global Forest Resources Assessment 2025.</li>
+    <li><a href="https://openknowledge.fao.org/server/api/core/bitstreams/2dee6e93-1988-4659-aa89-30dd20b43b15/content/FRA-2025/foreword.html" target="_blank" rel="noopener">FAO (2025). FRA 2025 foreword</a>: net loss of 4.12 million ha per year and restoration pledges.</li>
+    <li><a href="https://www.carbonbrief.org/un-report-five-charts-showing-how-global-deforestation-is-declining/" target="_blank" rel="noopener">Carbon Brief (2025). UN report: five charts showing how global deforestation is declining.</a></li>
+    <li><a href="https://www.wri.org/news/release-tropical-rainforest-loss-drops-36-2025-fires-threaten-global-progress" target="_blank" rel="noopener">World Resources Institute (2026). Tropical rainforest loss drops 36% in 2025, but fires threaten global progress.</a></li>
+    <li><a href="https://news.mongabay.com/2026/04/tropical-forest-loss-falls-in-2025-but-world-still-off-track-on-deforestation-goals/" target="_blank" rel="noopener">Mongabay (2026). Tropical forest loss falls in 2025 but world still off track.</a></li>
+    <li><a href="https://news.mongabay.com/2026/04/indonesias-deforestation-surges-66-in-2025-reversing-years-of-decline/" target="_blank" rel="noopener">Mongabay (2026). Indonesia's deforestation surges 66% in 2025.</a></li>
+    <li><a href="https://www.ecofinagency.com/news-agriculture/3004-55141-global-deforestation-slows-in-2025-but-remains-above-climate-targets" target="_blank" rel="noopener">Ecofin Agency (2026). Global deforestation slows in 2025 but remains above climate targets.</a> DR Congo figures.</li>
+    <li><a href="https://news.mongabay.com/short-article/2026/06/world-rainforest-day-deforestation-must-be-nearly-halved-to-meet-2030-target/" target="_blank" rel="noopener">Mongabay (2026). World Rainforest Day: deforestation must be nearly halved to meet 2030 target.</a></li>
+    <li><a href="https://pids.gov.ph/details/7-million-hectares-of-philippine-land-are-forested-and-that-s-bad-news" target="_blank" rel="noopener">PIDS. 7 million hectares of Philippine land are forested, and that's bad news.</a></li>
+    <li><a href="https://legacy.senate.gov.ph:443/publications/SEPO/AAG%20on%20Philippine%20Forest_Final.pdf" target="_blank" rel="noopener">Senate Economic Planning Office. At a glance: Philippine forest.</a> 1934 and 2010 figures.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Deforestation_in_the_Philippines" target="_blank" rel="noopener">Deforestation in the Philippines (Wikipedia)</a>, citing the 2022 Philippine Forestry Statistics.</li>
+  </ol>
+</div></section>
+</main>
+
+<footer><div class="wrap"><p>An educational page about deforestation. Figures were checked against the sources above in December 2026; follow the links for the latest numbers.</p></div></footer>
+
+<script>
+// Hero trees: dense on the left, cleared on the right
+(function(){
+  var svg=document.getElementById('trees'),s=7,h='';
+  function r(){s=(s*16807)%2147483647;return s/2147483647}
+  for(var x=4;x<1200;x+=13){
+    var p=x/1200,base=180,jx=x+(r()-.5)*8;
+    if(r()>Math.pow(p,1.6)+.04&&p<.9){
+      var ht=70+r()*80,w=22+r()*14,c=p<.4?'#0C2A18':'#16402A';
+      h+='<path d="M'+(jx-w/2)+' '+base+'L'+jx+' '+(base-ht)+'L'+(jx+w/2)+' '+base+'Z" fill="'+c+'"/>';
+      h+='<rect x="'+(jx-2)+'" y="'+(base-6)+'" width="4" height="6" fill="#2A1C10"/>';
+    }else if(p>.45){
+      h+='<rect x="'+(jx-3)+'" y="'+(base-7)+'" width="6" height="7" rx="1" fill="#5A3F25"/>';
+    }
+  }
+  h+='<rect x="0" y="176" width="1200" height="4" fill="#3A2A18"/>';
+  svg.innerHTML=h;
+})();
+
+// Ticker: 11 football fields per minute
+var t0=Date.now(),tk=document.getElementById('ticker');
+setInterval(function(){tk.textContent=Math.floor((Date.now()-t0)/1000*11/60)},1000);
+
+// Count-up numbers and bars
+var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function countUp(el){
+  var end=parseFloat(el.dataset.count),d=parseInt(el.dataset.dec||0,10);
+  if(reduce){el.textContent=end.toFixed(d);return}
+  var st=null;
+  (function step(ts){st=st||ts;var k=Math.min(1,(ts-st)/1200);el.textContent=(end*(1-Math.pow(1-k,3))).toFixed(d);if(k<1)requestAnimationFrame(step)})(performance.now());
+}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;io.unobserve(e.target);
+  e.target.querySelectorAll('[data-count]').forEach(countUp);
+  var max=parseFloat(e.target.dataset.max);
+  e.target.querySelectorAll('.fill').forEach(function(f){
+    var m=parseFloat(f.dataset.max||max||100);f.style.width=Math.min(100,parseFloat(f.dataset.v)/m*100)+'%';
+  });
+})},{threshold:.3});
+document.querySelectorAll('.stat,.bars').forEach(function(n){io.observe(n)});
+
+// Flip cards (touch and keyboard)
+document.querySelectorAll('.flip').forEach(function(b){
+  b.addEventListener('click',function(){var on=b.classList.toggle('on');b.setAttribute('aria-expanded',on)});
+});
+
+// Checklist
+var ITEMS=[
+ ['Check labels','Choose paper and wood products with FSC certification, and ask where palm oil, beef and soy come from.'],
+ ['Eat less beef','Swapping some beef meals for plant-based or local food reduces demand for cleared pasture.'],
+ ['Use less paper','Print less, reuse paper, and recycle what you use.'],
+ ['Plant native trees','Join a group planting native species, and care for the seedlings afterwards.'],
+ ['Never burn near forest','Follow local fire rules and do not burn rubbish or farm waste close to forest or grassland.'],
+ ['Report illegal logging','Tell your local DENR or barangay office if you see illegal cutting or charcoal-making.'],
+ ['Back community forest guardians','Support Indigenous and local groups that protect their forests.'],
+ ['Share what you learned','Show a friend or classmate one number from this page.']
+];
+var KEY='canopy.pledges.v1',saved={};
+try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+var ul=document.getElementById('checks');
+ITEMS.forEach(function(it,i){
+  var li=document.createElement('li'),lb=document.createElement('label'),cb=document.createElement('input'),sp=document.createElement('span'),st=document.createElement('strong');
+  cb.type='checkbox';cb.checked=!!saved[i];
+  cb.addEventListener('change',function(){saved[i]=cb.checked;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}upd()});
+  st.textContent=it[0];sp.appendChild(st);sp.appendChild(document.createTextNode(': '+it[1]));
+  lb.appendChild(cb);lb.appendChild(sp);li.appendChild(lb);ul.appendChild(li);
+});
+function upd(){
+  var n=Object.keys(saved).filter(function(k){return saved[k]}).length;
+  document.getElementById('pledge').textContent=n?n+' of '+ITEMS.length+' actions pledged. Small steps add up.':'Tick one to begin.';
+}
+upd();
+</script>
+</body>
+</html>
